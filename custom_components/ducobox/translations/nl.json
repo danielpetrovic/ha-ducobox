@@ -177,6 +177,12 @@
             "rh": {
                 "name": "Relatieve vochtigheid"
             },
+            "temp": {
+                "name": "Temperatuur"
+            },
+            "co2": {
+                "name": "CO2"
+            },
             "state": {
                 "name": "Ventilatietoestand"
             },

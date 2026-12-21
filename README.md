@@ -80,6 +80,8 @@ This integration enables controlling and monitoring DucoBox ventilation systems 
 
 **Main Box Sensors:**
 - **Relative Humidity**: Current relative humidity (%)
+- **Temperature**: Temperature measured by the box (°C), only created when the box reports a temperature
+- **CO2**: CO2 concentration measured by the Box sensor (ppm), only created on boxes with a Box sensor (a box without one reports 0)
 - **Airflow Target Level**: Current target flow level (%)
 - **Ventilation Mode**: Current ventilation mode (`AUTO`, `MANU`, or `EXTN` for Override)
 - **Ventilation State**: Current ventilation state

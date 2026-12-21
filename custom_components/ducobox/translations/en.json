@@ -177,6 +177,12 @@
             "rh": {
                 "name": "Relative Humidity"
             },
+            "temp": {
+                "name": "Temperature"
+            },
+            "co2": {
+                "name": "CO2"
+            },
             "state": {
                 "name": "Ventilation State"
             },

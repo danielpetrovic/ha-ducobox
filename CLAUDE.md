@@ -42,7 +42,7 @@ Users with Connectivity Board should use upstream: https://github.com/degeens/ha
 
 **`GET /nodeinfoget?node=1`**
 - Box ventilation state and sensor data
-- Returns: `state`, `mode`, `trgt` (target flow), `rh` (humidity), `cntdwn` (countdown), `endtime`
+- Returns: `state`, `mode`, `trgt` (target flow), `rh` (humidity), `temp`, `co2` (0 without a Box sensor), `cntdwn` (countdown), `endtime`
 - State codes mapped to friendly names: AUTO→Auto, MAN1→Manual 1, MAN2→Manual 2, MAN3→Manual 3, CNT1/2/3→Manual 1/2/3 Forced, EMPT→Away
 
 **`GET /boxinfoget`**

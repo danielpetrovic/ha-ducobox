@@ -220,6 +220,8 @@ class DucoCommunicationPrintApi(DucoApiBase):
         mode = data.get("mode")
         flow_lvl_tgt = data.get("trgt")
         rh = data.get("rh")
+        temp = data.get("temp")
+        co2 = data.get("co2")
 
         # Convert state to friendly name if available
         if state and state in self.STATE_MAP:
@@ -240,6 +242,8 @@ class DucoCommunicationPrintApi(DucoApiBase):
             mode=mode,
             flow_lvl_tgt=flow_lvl_tgt,
             rh=rh,
+            temp=temp,
+            co2=co2,
             energy_info=energy_info,
             nodes=nodes,
         )

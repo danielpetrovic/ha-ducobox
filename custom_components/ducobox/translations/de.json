@@ -177,6 +177,12 @@
             "rh": {
                 "name": "Relative Luftfeuchte"
             },
+            "temp": {
+                "name": "Temperatur"
+            },
+            "co2": {
+                "name": "CO2"
+            },
             "state": {
                 "name": "Lüftungszustand"
             },

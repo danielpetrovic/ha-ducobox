@@ -121,5 +121,7 @@ class DucoBoxData:
     mode: str | None = None
     flow_lvl_tgt: int | None = None
     rh: int | None = None
+    temp: float | None = None
+    co2: int | None = None
     energy_info: DucoBoxEnergyInfo | None = None
     nodes: list[DucoBoxNodeData] = field(default_factory=list)

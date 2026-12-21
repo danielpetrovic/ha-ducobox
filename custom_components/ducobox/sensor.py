@@ -102,6 +102,24 @@ SENSORS: tuple[DucoBoxSensorEntityDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: data.rh,
     ),
+    # Box sensors: only reported by boxes that have the sensor, hence created lazily
+    DucoBoxSensorEntityDescription(
+        key="temp",
+        translation_key="temp",
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
+        value_fn=lambda data: data.temp if data.temp else None,
+    ),
+    DucoBoxSensorEntityDescription(
+        key="co2",
+        translation_key="co2",
+        native_unit_of_measurement=UnitOfRatio.PARTS_PER_MILLION,
+        device_class=SensorDeviceClass.CO2,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=lambda data: data.co2 if data.co2 and data.co2 > 0 else None,
+    ),
     # Energy info sensors
     DucoBoxSensorEntityDescription(
         key="temp_oda",
@@ -223,7 +241,9 @@ SENSORS: tuple[DucoBoxSensorEntityDescription, ...] = (
 )
 
 
-_ENERGY_SENSOR_KEYS = {
+_LAZY_SENSOR_KEYS = {
+    "temp",
+    "co2",
     "temp_oda",
     "temp_sup",
     "temp_eta",
@@ -251,11 +271,12 @@ async def async_setup_entry(  # noqa: PLR0915
 
     entities: list[SensorEntity] = []
 
-    # Collect energy sensor descriptions for lazy creation; add all others now.
+    # Collect descriptions of sensors that exist only on some boxes (energy info,
+    # box sensor) for lazy creation; add all others now.
     energy_descriptions: dict[str, DucoBoxSensorEntityDescription] = {}
 
     for description in SENSORS:
-        if description.key in _ENERGY_SENSOR_KEYS:
+        if description.key in _LAZY_SENSOR_KEYS:
             energy_descriptions[description.key] = description
             continue
         if coordinator.data:
@@ -267,7 +288,7 @@ async def async_setup_entry(  # noqa: PLR0915
     created_energy_keys: set[str] = set()
 
     def _async_add_energy_sensors() -> None:
-        """Create energy sensor entities the first time their value is non-None."""
+        """Create these sensor entities the first time their value is non-None."""
         if not coordinator.data:
             return
         new_entities: list[SensorEntity] = []
